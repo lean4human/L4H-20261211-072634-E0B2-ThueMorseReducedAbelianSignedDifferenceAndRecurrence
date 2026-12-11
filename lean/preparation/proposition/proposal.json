@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=t_1t_2\\cdots$ be the binary Thue–Morse word, where $t_i$ is the parity of the number of ones in the binary expansion of $i-1$. For each $m\\ge 0$, take all contiguous factors of length $m$ starting at any position.",
+      "id": "thue-morse-letters-and-all-factors",
+      "lean_fragment": "def ThueMorseSignedRecurrence.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity\n\ndef ThueMorseSignedRecurrence.factor (length start : Nat) : List Bool :=\n  (List.range length).map (fun i => ThueMorseSignedRecurrence.letter (start + i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reduce each factor by replacing every maximal run of equal letters by one copy of its letter. Two factors of the same length are equivalent if their reduced words have the same number of zeros and the same number of ones.",
+      "id": "run-reduction-and-abelian-equivalence",
+      "lean_fragment": "def ThueMorseSignedRecurrence.reduce (word : List Bool) : List Bool :=\n  word.destutter (fun a b => a ≠ b)\n\ndef ThueMorseSignedRecurrence.reducedParikh (length start : Nat) : Nat × Nat :=\n  let word := ThueMorseSignedRecurrence.reduce (ThueMorseSignedRecurrence.factor length start)\n  (word.count false, word.count true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho(m)$ count the equivalence classes. At length zero the sole factor is the empty word, whose reduction is empty.",
+      "id": "all-realized-classes",
+      "lean_fragment": "noncomputable def ThueMorseSignedRecurrence.parikhClasses (length : Nat) :\n    Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun counts => ∃ start, ThueMorseSignedRecurrence.reducedParikh length start = counts\n\nnoncomputable def ThueMorseSignedRecurrence.complexity (length : Nat) : Nat :=\n  (ThueMorseSignedRecurrence.parikhClasses length).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A(0)=(0,0,0,1)$. Compute $A(n)=(a(n),b(n),c(n),d(n))$ by starting with this state and reading the binary digits of $n$ from most significant to least significant, using the transitions\n$$\n(a,b,c,d)\\xrightarrow{\\,0\\,}(b,a,1-d,1-a),\n\\qquad\n(a,b,c,d)\\xrightarrow{\\,1\\,}(1-d,1-a,d,c).\n$$",
+      "id": "binary-state",
+      "lean_fragment": "def ThueMorseSignedRecurrence.appendDigit (digit : Bool)\n    (state : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=\n  let (a, b, c, d) := state\n  if digit then (1 - d, 1 - a, d, c) else (b, a, 1 - d, 1 - a)\n\ndef ThueMorseSignedRecurrence.parityState : Nat → Nat × Nat × Nat × Nat :=\n  Nat.binaryRec (0, 0, 0, 1) fun digit _ state =>\n    ThueMorseSignedRecurrence.appendDigit digit state",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>0$, prove that\n$$\n\\Delta(n)=b(n)-a(n)\\quad\\text{in }\\mathbb Z,\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$\nThus a nonzero difference is positive for $(a(n),b(n))=(0,1)$ and negative for $(a(n),b(n))=(1,0)$.",
+      "id": "signed-difference",
+      "lean_fragment": "  ∀ n : Nat,\n    let state := ThueMorseSignedRecurrence.parityState n\n    ((ThueMorseSignedRecurrence.complexity (4 * n + 2) : Int) -\n      (ThueMorseSignedRecurrence.complexity (4 * n) : Int) =\n        if n = 0 then 2 else (state.2.1 : Int) - (state.1 : Int))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>0$, prove that\n$$\n\\Delta(n)=b(n)-a(n)\\quad\\text{in }\\mathbb Z,\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$",
+      "id": "fourfold-recurrence",
+      "lean_fragment": "    (ThueMorseSignedRecurrence.complexity (4 * n) =\n      if n = 0 then 1 else ThueMorseSignedRecurrence.complexity (n + 1) + 1 + state.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Adding the difference to the recurrence gives $\\rho(4n+2)=\\rho(n+1)+1+b(n)$.",
+      "id": "derived-other-even-branch",
+      "lean_fragment": "    ((ThueMorseSignedRecurrence.complexity (4 * n + 2) : Int) -\n      (ThueMorseSignedRecurrence.complexity (4 * n) : Int) =\n        if n = 0 then 2 else (state.2.1 : Int) - (state.1 : Int)) ∧\n    (ThueMorseSignedRecurrence.complexity (4 * n) =\n      if n = 0 then 1 else ThueMorseSignedRecurrence.complexity (n + 1) + 1 + state.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ the base values are $\\rho(0)=1$ and $\\rho(2)=3$, so $\\Delta(0)=2$.",
+      "id": "zero-initial-values",
+      "lean_fragment": "    ((ThueMorseSignedRecurrence.complexity (4 * n + 2) : Int) -\n      (ThueMorseSignedRecurrence.complexity (4 * n) : Int) =\n        if n = 0 then 2 else (state.2.1 : Int) - (state.1 : Int)) ∧\n    (ThueMorseSignedRecurrence.complexity (4 * n) =\n      if n = 0 then 1 else ThueMorseSignedRecurrence.complexity (n + 1) + 1 + state.1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e300fa60cee10771954cb6ce2b30cd7546c68dff",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the complexity directly from all contiguous factors of the infinite binary word and their reduced letter counts. It expresses a digit-state answer to the two questions, including the signed integer difference, the recurrence at lengths divisible by four, and the exceptional base values. The other even branch follows by adding the two identities.",
+      "credit": "John M. Campbell, James Currie and Narad Rampersad posed these questions in their September 2025 preprint Reduced complexities for sequences over finite alphabets, in Section Three on page fifteen. TrureTuring contributors supplied the explicit state recurrence and signed difference in the cited fixed Lean module. The frozen target records these original questions and credits the later solution separately.",
+      "motivation": "Campbell, Currie and Rampersad introduced reduced abelian complexity by collapsing maximal runs and then counting factors up to rearrangement. They observed a tentative rule for the magnitude of the difference between adjacent even lengths and asked for its nonzero sign and a smaller-length recurrence. A binary digit description makes these two even-length calculations explicit.",
+      "statement": "Determine the sign of the integer difference $\\Delta(n)=\\rho(4n+2)-\\rho(4n)$ when it is nonzero, and give a recurrence for $\\rho(4n)$ that uses a smaller length for every positive integer $n$.\n\nProve the following explicit solution. Set $A(0)=(0,0,0,1)$. Compute $A(n)=(a(n),b(n),c(n),d(n))$ by starting with this state and reading the binary digits of $n$ from most significant to least significant, using the transitions\n$$\n(a,b,c,d)\\xrightarrow{\\,0\\,}(b,a,1-d,1-a),\n\\qquad\n(a,b,c,d)\\xrightarrow{\\,1\\,}(1-d,1-a,d,c).\n$$\n\nFor every integer $n>0$, prove that\n$$\n\\Delta(n)=b(n)-a(n)\\quad\\text{in }\\mathbb Z,\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$\nThus a nonzero difference is positive for $(a(n),b(n))=(0,1)$ and negative for $(a(n),b(n))=(1,0)$. Adding the difference to the recurrence gives $\\rho(4n+2)=\\rho(n+1)+1+b(n)$. At $n=0$ the base values are $\\rho(0)=1$ and $\\rho(2)=3$, so $\\Delta(0)=2$.",
+      "title": "The signed difference and an even-length recurrence for Thue–Morse reduced abelian complexity"
+    },
+    "zh": {
+      "contribution": "形式化目标从无限二元词的全部连续因子及其约化后的字母计数出发定义复杂度。它给出原文两个开放问题的显式二进制状态解法，包括整数意义下的有符号差、四的倍数长度递推和零下标的例外初值。另一偶数长度递推由这两条等式相加得到。",
+      "credit": "John M. Campbell、James Currie 和 Narad Rampersad 在二〇二五年九月的论文《Reduced complexities for sequences over finite alphabets》第三节第十五页提出这两个问题。TrureTuring 贡献者在固定版本的 Lean 模块中给出了二进制状态递推和有符号差值的完整解答。题源登记保留原提问作者，并在已有解答引文中另行记载后续贡献。",
+      "motivation": "Campbell、Currie 和 Rampersad 引入了约化阿贝尔复杂度，先将因子中的极大同字母连续段约化，再按字母重排的等价关系统计类别。他们观察到相邻偶数长度上的差值大小似乎满足规律，并明确询问非零差值的符号及四的倍数长度上的递推。二进制数字状态使这两个偶数长度的计算具体化。",
+      "statement": "当整数差值 $\\Delta(n)=\\rho(4n+2)-\\rho(4n)$ 非零时，判定其符号，并为 $\\rho(4n)$ 给出递推式，使递推对每个正整数 $n$ 都只用到更短长度上的复杂度。\n\n证明以下显式解法。令 $A(0)=(0,0,0,1)$。从此状态出发，按从最高位到最低位的顺序读取 $n$ 的二进制数字，用以下转移规则计算 $A(n)=(a(n),b(n),c(n),d(n))$：\n$$\n(a,b,c,d)\\xrightarrow{\\,0\\,}(b,a,1-d,1-a),\n\\qquad\n(a,b,c,d)\\xrightarrow{\\,1\\,}(1-d,1-a,d,c).\n$$\n\n证明对每个整数 $n>0$ 都有\n$$\n\\Delta(n)=b(n)-a(n)\\quad(\\Delta(n)\\in\\mathbb Z),\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$\n因此，$(a(n),b(n))=(0,1)$ 时差为正，$(a(n),b(n))=(1,0)$ 时差为负。把差值加到递推式上，得到 $\\rho(4n+2)=\\rho(n+1)+1+b(n)$。当 $n=0$ 时，初值为 $\\rho(0)=1$ 和 $\\rho(2)=3$，故 $\\Delta(0)=2$。",
+      "title": "Thue–Morse 词约化阿贝尔复杂度的有符号差值与偶数长度递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072634-E0B2-ThueMorseReducedAbelianSignedDifferenceAndRecurrence",
+  "review_scope": {
+    "boundary_cases": "The empty factor reduces to the empty list and gives complexity one at length zero. The zero-index signed branch gives two, hence the length-two value three. The recurrence uses a strictly smaller length at every positive index.",
+    "correspondence": {
+      "conclusion": "The signed integer gap and the smaller-length recurrence at multiples of four are the two conjuncts of the target. The other even branch and the two base values follow directly from them.",
+      "correspondence": "The manuscript, decoded English and Chinese publication fields, and frozen Lean target have matching definitions, state transition, signed direction, positive quantifier and zero convention. The fixed upstream endpoint gives the first and third equalities in the required order.",
+      "definitions": "Equation Four counts factors by reduced abelian equivalence and Equation Five fixes the one-based Thue–Morse word. The Lean definitions preserve all starts and use the equivalent pair of reduced letter counts with zero-based starts.",
+      "hypotheses": "The questions apply to positive integer indices, so the Lean universal natural index is partitioned into a positive branch and an explicit zero case. No extra structural assumptions are imposed.",
+      "reviewer": "site-review-RtNpotiPO1i6F3uC8--3iYZYLzeBgZKx1WxNlhbFe6I",
+      "scope": "The two explicit original questions are jointly answered. The magnitude conjecture and the odd-length recurrence have separate recorded problems, and the independent nonautomaticity question has no formal endpoint in the supplied dossier. Their inclusion is unnecessary for this combined even-length target.",
+      "source_statement": "Section Three on page fifteen explicitly asks how to evaluate the sign in the nonzero case and how to determine a suitable recursion at lengths divisible by four. Both questions are represented by the explicit solution in the frozen manuscript."
+    },
+    "dependencies": "The target imports only Mathlib. The separate solution cites the full fixed TrureTuring commit, the all-length literal Parikh bridge and the even recurrence with signed difference. Downstream kernel verification is delegated to the official topic CI.",
+    "domains": "Lengths, factor starts and the digit index range over natural numbers. Word letters are Boolean, the reduced counts are natural, and the displayed signed difference uses integers to retain negative values.",
+    "nonvacuity": "Every length has a factor at start zero, and the finite candidate set contains all realized reduced count pairs. Binary recursion defines a state at every natural index. Both equal-bit and unequal-bit cases are admitted.",
+    "preparer": "site-publication-e300fa60cee10771954cb6ce2b30cd7546c68dff",
+    "reviewer": "site-review-RtNpotiPO1i6F3uC8--3iYZYLzeBgZKx1WxNlhbFe6I",
+    "source_sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146",
+    "target_digest": "890bc849fb1b58bb8f18a60c2a12109191b30035e11aa6c54b02c6391c78c702"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John M. Campbell",
+      "James Currie",
+      "Narad Rampersad"
+    ],
+    "locator": "Section Three, Conclusion, page fifteen of the first arXiv version. The two open questions immediately after Equation Eleven.",
+    "path": "README.md",
+    "prior_credit": "Campbell, Currie, and Rampersad posed both questions in their preprint. TrureTuring contributors proved the signed difference and the two even branches using a binary digit recurrence.",
+    "revision": "e300fa60cee10771954cb6ce2b30cd7546c68dff",
+    "sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146"
+  },
+  "source_digest": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146",
+  "sources": {
+    "README.md": {
+      "sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ThueMorseSignedRecurrence.letter : Nat → Bool :=\n  Nat.binaryRec false fun bit _ parity => bit != parity\n\ndef ThueMorseSignedRecurrence.factor (length start : Nat) : List Bool :=\n  (List.range length).map (fun i => ThueMorseSignedRecurrence.letter (start + i))\n\ndef ThueMorseSignedRecurrence.reduce (word : List Bool) : List Bool :=\n  word.destutter (fun a b => a ≠ b)\n\ndef ThueMorseSignedRecurrence.reducedParikh (length start : Nat) : Nat × Nat :=\n  let word := ThueMorseSignedRecurrence.reduce (ThueMorseSignedRecurrence.factor length start)\n  (word.count false, word.count true)\n\nnoncomputable def ThueMorseSignedRecurrence.parikhClasses (length : Nat) :\n    Finset (Nat × Nat) := by\n  classical\n  exact ((Finset.range (length + 1)).product (Finset.range (length + 1))).filter\n    fun counts => ∃ start, ThueMorseSignedRecurrence.reducedParikh length start = counts\n\nnoncomputable def ThueMorseSignedRecurrence.complexity (length : Nat) : Nat :=\n  (ThueMorseSignedRecurrence.parikhClasses length).card\n\ndef ThueMorseSignedRecurrence.appendDigit (digit : Bool)\n    (state : Nat × Nat × Nat × Nat) : Nat × Nat × Nat × Nat :=\n  let (a, b, c, d) := state\n  if digit then (1 - d, 1 - a, d, c) else (b, a, 1 - d, 1 - a)\n\ndef ThueMorseSignedRecurrence.parityState : Nat → Nat × Nat × Nat × Nat :=\n  Nat.binaryRec (0, 0, 0, 1) fun digit _ state =>\n    ThueMorseSignedRecurrence.appendDigit digit state\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat,\n    let state := ThueMorseSignedRecurrence.parityState n\n    ((ThueMorseSignedRecurrence.complexity (4 * n + 2) : Int) -\n      (ThueMorseSignedRecurrence.complexity (4 * n) : Int) =\n        if n = 0 then 2 else (state.2.1 : Int) - (state.1 : Int)) ∧\n    (ThueMorseSignedRecurrence.complexity (4 * n) =\n      if n = 0 then 1 else ThueMorseSignedRecurrence.complexity (n + 1) + 1 + state.1)\n",
+    "state": "preparing",
+    "target_digest": "890bc849fb1b58bb8f18a60c2a12109191b30035e11aa6c54b02c6391c78c702"
+  },
+  "target_id": "proposition"
+}

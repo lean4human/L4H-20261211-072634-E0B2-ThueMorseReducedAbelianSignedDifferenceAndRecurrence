@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-indexed first letter is false, which agrees with the first letter zero of the paper. The length-zero range is the empty list at every start.",
+      "clause": "thue-morse-letters-and-all-factors",
+      "conclusion": "Each Lean factor is exactly a length-m contiguous factor of the word in Equation Five, after shifting the index of its first letter down by one.",
+      "definitions": "Binary recursion computes digit parity by toggling for each one digit. Mapping the length range yields the contiguous letters beginning at the chosen start.",
+      "dependencies": "The representation uses Nat.binaryRec, List.range and List.map from Mathlib. The upstream letter and literal factor at lines eighteen through twenty-three are definitionally the same.",
+      "hypotheses": "The infinite word is fixed by the parity definition, so there is no extra assumption about periodicity, a finite prefix, or allowable starting positions.",
+      "nonvacuity": "The word has a letter at every natural index. Every natural length admits a factor starting at zero, so this domain is populated.",
+      "quantifiers": "Every nonnegative factor length and every natural start index are allowed. The paper numbers letters starting at one and Lean starts at zero.",
+      "scope_and_credit": "The word convention comes from Section One, Equation Five, of the Campbell, Currie and Rampersad preprint. The choice of zero-based Lean indexing changes no factor length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty input reduces to the empty list and therefore to the pair of zero counts. A constant nonempty factor reduces to a single letter.",
+      "clause": "run-reduction-and-abelian-equivalence",
+      "conclusion": "Equality of the reduced Parikh pairs identifies precisely the equivalence classes in Equation Four. The order of letters inside the reduced word is irrelevant to abelian equivalence.",
+      "definitions": "Destutter with inequality retains one letter from every maximal constant run. The ordered counts of false and true are the reduced Parikh pair.",
+      "dependencies": "The relevant upstream bridge is reducedParikh_eq_parikh_runCompress at lines 258 through 265 of the pinned odd-complexity module. Its literal compression and count definitions coincide with the target.",
+      "hypotheses": "Factors are over the binary alphabet. Equality of the two counts is exactly equivalence by rearrangement of the reduced words, including equality of reduced lengths.",
+      "nonvacuity": "For example the initial factor consisting of zero followed by one reduces to itself and has one occurrence of each letter. Run reduction is well-defined for every factor.",
+      "quantifiers": "For each length and each pair of natural start positions, reduction and comparison apply to the two factors of that fixed length.",
+      "scope_and_credit": "The reduction and reduced abelian equivalence are from Section One, page two. The count-pair encoding implements the original definition for the two-letter alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero length only the zero count pair belongs to the bounding product, and it is realized by any start. The cardinality at this length is one.",
+      "clause": "all-realized-classes",
+      "conclusion": "The cardinality of the filtered product is the number of equivalence classes required by the original reduced abelian complexity definition.",
+      "definitions": "Each coordinate is bounded by the original factor length because reduction never adds letters. The displayed finite product contains every possible pair and the filter retains exactly the realized pairs.",
+      "dependencies": "The upstream reducedAbelianClasses at lines 422 through 425 and R at lines 495 through 496 use the same finite product, existential start and cardinality, with the proved Parikh bridge.",
+      "hypotheses": "No bound on the start position is imposed. The finite bound applies only to the two count coordinates and follows from the reduction operation.",
+      "nonvacuity": "At each length the factor beginning at zero realizes at least one pair, so the count is always a positive natural number.",
+      "quantifiers": "For every natural length the existential start ranges over all natural numbers. The set of realized count pairs is counted once for each distinct pair.",
+      "scope_and_credit": "The paper defines the complexity on nonnegative lengths in Equation Four and explicitly discusses the optional empty-word convention on page four. The frozen text fixes that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero index has the stated initial tuple. Applying the zero transition to that tuple gives the same tuple, so the zero representation and leading-zero convention agree.",
+      "clause": "binary-state",
+      "conclusion": "The zero transition reads the second and first coordinates followed by the two stated complements. The one transition gives the two complements followed by the fourth and third coordinates in order.",
+      "definitions": "The four coordinates have exactly the displayed initial values. Both digit transitions preserve the set consisting of zero and one in each coordinate, so natural-number subtraction agrees with bit complementation here.",
+      "dependencies": "Nat.binaryRec implements the digit recursion. The pinned alternationParity append and initial state at lines 29 through 41 agree coordinate by coordinate. The specification at lines 49 through 52 identifies their meaning.",
+      "hypotheses": "The definition supplies a deterministic state with no extra premises. The recursion processes both possible digits and does not depend on a chosen representation with leading zeroes.",
+      "nonvacuity": "The initial tuple is explicit and the transition maps each Boolean digit and a binary tuple to another binary tuple. Thus the state exists at every index and its coordinates are bits.",
+      "quantifiers": "The state is determined for every natural index by its finite binary expansion. Each digit is processed after the state of the higher digits has been computed.",
+      "scope_and_credit": "The binary-state expression is the explicit TrureTuring solution to the original authors’ questions, as cited in the frozen source. It is a new answer formula rather than a claim that the original paper supplied it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive formula excludes the zero index, whose difference is separately fixed at two. The smallest positive index one is included without any further lower bound.",
+      "clause": "signed-difference",
+      "conclusion": "The casts to Int occur before subtraction on both sides. A second bit of one with first bit zero gives positive one, and the reversed bits give negative one. Equal bits give zero.",
+      "definitions": "The first conjunct subtracts the count at four times the index from the count two places later. The second state coordinate is the maximum parity bit and the first is the minimum parity bit.",
+      "dependencies": "The signed difference is the third conjunct of the pinned theorem at lines 127 through 139. The Parikh and state correspondences transfer that equality to the frozen target.",
+      "hypotheses": "There is no hypothesis restricting the two bits to unequal values. The state construction itself guarantees binary coordinates and thus includes both equality and inequality of the bits.",
+      "nonvacuity": "The state recursion and all-start cardinalities are defined at every index. The original printed sequence at lengths four and six has counts four and five, so a nonzero signed comparison really occurs.",
+      "quantifiers": "The original nonzero-sign question concerns positive integer indices. The universal natural quantifier and nonzero branch cover every such index, including cases where the difference vanishes.",
+      "scope_and_credit": "The paragraph immediately after Equation Eleven explicitly asks for an explicit nonzero sign. The separate equation conjectures its absolute magnitude. The explicit signed answer is attributed to TrureTuring contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the recurrence uses length two to compute length four. At index zero the special branch returns one directly, avoiding an increase in length.",
+      "clause": "fourfold-recurrence",
+      "conclusion": "The equality gives the required recurrence with an independently computable digit-state correction, which answers the original request for a suitable recursion at multiples of four.",
+      "definitions": "The term at four times the index is computed from the complexity at index plus one, the constant one, and the first coordinate of the explicit state.",
+      "dependencies": "The first conjunct of the fixed upstream theorem supplies exactly this equality after identifying R with the target complexity and minBit with the first state coordinate.",
+      "hypotheses": "The only restriction needed for this smaller-length recurrence is positivity. For a positive natural index its successor is strictly less than four times that index.",
+      "nonvacuity": "All complexities on the right belong to the same all-start count function and the state is completely determined, so the recurrence gives actual values for the whole positive domain.",
+      "quantifiers": "Every positive integer index is covered by the second conjunct of the same universally quantified target, with the zero value handled by its conditional.",
+      "scope_and_credit": "The next open question on page fifteen asks for a recurrence for the fourfold length. The answer formula has later-solution credit and is not attributed to the original preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case follows separately from the two base values. The derived positive recurrence is used only for positive indices, just as the frozen paragraph states in context.",
+      "clause": "derived-other-even-branch",
+      "conclusion": "Adding the signed difference to the fourfold recurrence leaves the smaller-length count plus one plus the second state coordinate. Equality of the natural counts follows by injectivity of the integer cast.",
+      "definitions": "The first conjunct is an equality of integers and the second is a natural-number equality. Casting the latter to integers respects addition and allows the first state bit to cancel.",
+      "dependencies": "The second conjunct of the pinned upstream theorem explicitly states this same derived equality. The target needs only the first and third conjuncts since their combination entails it.",
+      "hypotheses": "The derivation uses both positive-index branches and requires no extra assumptions on the relation between the two state bits.",
+      "nonvacuity": "At index one the smaller-length count and second bit determine the count at length six, in agreement with the values in Equation Ten.",
+      "quantifiers": "For each positive natural index both frozen conjuncts are simultaneously asserted and therefore their equality consequences hold at that same index.",
+      "scope_and_credit": "This second even branch is a consequence of the two questions answered here. The original paper separately proposes the odd-length relation, which already has an independent target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "These two equalities account for the exceptional difference at zero without imposing the positive-index bit-difference formula there.",
+      "clause": "zero-initial-values",
+      "conclusion": "At zero the second conjunct states that the empty-length count is one. The first states that the length-two count minus one is two in the integers, which gives length-two count three.",
+      "definitions": "Length zero has only the empty Parikh vector. At length two there are three possible realized vectors: the singleton zero, the singleton one, and one of each letter.",
+      "dependencies": "The fixed recurrence theorem handles zero on lines 134 through 136, using reducedAbelianComplexity_zero and reducedAbelianComplexity_two. Its first and third conjuncts supply both frozen base values.",
+      "hypotheses": "The base values follow from the fixed word and reduction definitions. They carry no further premise about the digit-state formula at zero.",
+      "nonvacuity": "The beginning of the Thue–Morse word contains both equal-letter pairs and unequal-letter pairs, and the empty word occurs at every start. This establishes the intended base cases as genuine counting statements.",
+      "quantifiers": "The universal target deliberately includes the single zero index and reduces both conditionals to their explicit base-case constants there.",
+      "scope_and_credit": "Equation Ten begins at positive length and gives three at length two. The empty-factor convention is stated explicitly in the frozen source, consistent with the discussion on page four of the original paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59e7911be854425ab228fd837115be2e354091961c2c3d3ebcdf09ad2df8fa9b",
+  "repository": "lean4human/L4H-20261211-072634-E0B2-ThueMorseReducedAbelianSignedDifferenceAndRecurrence",
+  "reviewer_operation": "site-review-RtNpotiPO1i6F3uC8--3iYZYLzeBgZKx1WxNlhbFe6I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire original preprint was reviewed, especially the reduction and reduced abelian definition on page two, the Thue–Morse definition on page three, the empty-word convention on page four, and the concluding questions on page fifteen. The frozen manuscript explicitly supplies a binary-state sign and recurrence for the two open questions following Equation Eleven. All state coordinates, quantifiers, factor-start domains and integer casts have corresponding Lean definitions. The remaining even branch and the two stated initial values are consequences of the two frozen conjuncts. The magnitude conjecture, tentative odd-length equality and nonautomaticity question in the same paragraph are independently recorded, with no omitted obligation for this target. The pinned upstream answer is separately credited and covers the full natural-index scope. Both decoded language versions match the frozen mathematical content and all displayed formulas parsed without warnings in the same-version KaTeX evidence.",
+  "source_digest": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146",
+  "target_id": "proposition"
+}
