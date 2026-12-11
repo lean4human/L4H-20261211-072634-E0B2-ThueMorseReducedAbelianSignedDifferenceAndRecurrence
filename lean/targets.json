@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072634-E0B2-ThueMorseReducedAbelianSignedDifferenceAndRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the sign of the integer difference $\\Delta(n)=\\rho(4n+2)-\\rho(4n)$ when it is nonzero, and give a recurrence for $\\rho(4n)$ that uses a smaller length for every positive integer $n$.\n\nProve the following explicit solution. Set $A(0)=(0,0,0,1)$. Compute $A(n)=(a(n),b(n),c(n),d(n))$ by starting with this state and reading the binary digits of $n$ from most significant to least significant, using the transitions\n$$\n(a,b,c,d)\\xrightarrow{\\,0\\,}(b,a,1-d,1-a),\n\\qquad\n(a,b,c,d)\\xrightarrow{\\,1\\,}(1-d,1-a,d,c).\n$$\n\nFor every integer $n>0$, prove that\n$$\n\\Delta(n)=b(n)-a(n)\\quad\\text{in }\\mathbb Z,\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$\nThus a nonzero difference is positive for $(a(n),b(n))=(0,1)$ and negative for $(a(n),b(n))=(1,0)$. Adding the difference to the recurrence gives $\\rho(4n+2)=\\rho(n+1)+1+b(n)$. At $n=0$ the base values are $\\rho(0)=1$ and $\\rho(2)=3$, so $\\Delta(0)=2$.",
+          "title": "The signed difference and an even-length recurrence for Thue–Morse reduced abelian complexity",
+          "value": "The binary digits of the index determine which of the adjacent even-length counts is larger. Both even-length counts can then be computed using a single smaller length."
+        },
+        "zh": {
+          "statement": "当整数差值 $\\Delta(n)=\\rho(4n+2)-\\rho(4n)$ 非零时，判定其符号，并为 $\\rho(4n)$ 给出递推式，使递推对每个正整数 $n$ 都只用到更短长度上的复杂度。\n\n证明以下显式解法。令 $A(0)=(0,0,0,1)$。从此状态出发，按从最高位到最低位的顺序读取 $n$ 的二进制数字，用以下转移规则计算 $A(n)=(a(n),b(n),c(n),d(n))$：\n$$\n(a,b,c,d)\\xrightarrow{\\,0\\,}(b,a,1-d,1-a),\n\\qquad\n(a,b,c,d)\\xrightarrow{\\,1\\,}(1-d,1-a,d,c).\n$$\n\n证明对每个整数 $n>0$ 都有\n$$\n\\Delta(n)=b(n)-a(n)\\quad(\\Delta(n)\\in\\mathbb Z),\n\\qquad\n\\rho(4n)=\\rho(n+1)+1+a(n).\n$$\n因此，$(a(n),b(n))=(0,1)$ 时差为正，$(a(n),b(n))=(1,0)$ 时差为负。把差值加到递推式上，得到 $\\rho(4n+2)=\\rho(n+1)+1+b(n)$。当 $n=0$ 时，初值为 $\\rho(0)=1$ 和 $\\rho(2)=3$，故 $\\Delta(0)=2$。",
+          "title": "Thue–Morse 词约化阿贝尔复杂度的有符号差值与偶数长度递推",
+          "value": "由下标的二进制数字可以判定相邻两个偶数长度上的计数谁更大，并由同一个较短长度上的复杂度算出这两个计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John M. Campbell",
+          "James Currie",
+          "Narad Rampersad"
+        ],
+        "locator": "Section Three, Conclusion, page fifteen of the first arXiv version. The two open questions immediately after Equation Eleven.",
+        "path": "README.md",
+        "prior_credit": "Campbell, Currie, and Rampersad posed both questions in their preprint. TrureTuring contributors proved the signed difference and the two even branches using a binary digit recurrence.",
+        "revision": "e300fa60cee10771954cb6ce2b30cd7546c68dff",
+        "sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146"
+      },
+      "state": "preparing",
+      "target_digest": "890bc849fb1b58bb8f18a60c2a12109191b30035e11aa6c54b02c6391c78c702"
+    }
+  }
 }
