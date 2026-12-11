@@ -24,6 +24,30 @@
           "value": "由下标的二进制数字可以判定相邻两个偶数长度上的计数谁更大，并由同一个较短长度上的复杂度算出这两个计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty factor reduces to the empty list and gives complexity one at length zero. The zero-index signed branch gives two, hence the length-two value three. The recurrence uses a strictly smaller length at every positive index.",
+        "correspondence": {
+          "conclusion": "The signed integer gap and the smaller-length recurrence at multiples of four are the two conjuncts of the target. The other even branch and the two base values follow directly from them.",
+          "correspondence": "The manuscript, decoded English and Chinese publication fields, and frozen Lean target have matching definitions, state transition, signed direction, positive quantifier and zero convention. The fixed upstream endpoint gives the first and third equalities in the required order.",
+          "definitions": "Equation Four counts factors by reduced abelian equivalence and Equation Five fixes the one-based Thue–Morse word. The Lean definitions preserve all starts and use the equivalent pair of reduced letter counts with zero-based starts.",
+          "hypotheses": "The questions apply to positive integer indices, so the Lean universal natural index is partitioned into a positive branch and an explicit zero case. No extra structural assumptions are imposed.",
+          "reviewer": "site-review-RtNpotiPO1i6F3uC8--3iYZYLzeBgZKx1WxNlhbFe6I",
+          "scope": "The two explicit original questions are jointly answered. The magnitude conjecture and the odd-length recurrence have separate recorded problems, and the independent nonautomaticity question has no formal endpoint in the supplied dossier. Their inclusion is unnecessary for this combined even-length target.",
+          "source_statement": "Section Three on page fifteen explicitly asks how to evaluate the sign in the nonzero case and how to determine a suitable recursion at lengths divisible by four. Both questions are represented by the explicit solution in the frozen manuscript."
+        },
+        "dependencies": "The target imports only Mathlib. The separate solution cites the full fixed TrureTuring commit, the all-length literal Parikh bridge and the even recurrence with signed difference. Downstream kernel verification is delegated to the official topic CI.",
+        "domains": "Lengths, factor starts and the digit index range over natural numbers. Word letters are Boolean, the reduced counts are natural, and the displayed signed difference uses integers to retain negative values.",
+        "evidence": {
+          "audit_sha256": "9e773c96e2019097172bb19b55f9b351697494f632aa1838cf0db69ed0515e20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59e7911be854425ab228fd837115be2e354091961c2c3d3ebcdf09ad2df8fa9b"
+        },
+        "nonvacuity": "Every length has a factor at start zero, and the finite candidate set contains all realized reduced count pairs. Binary recursion defines a state at every natural index. Both equal-bit and unequal-bit cases are admitted.",
+        "preparer": "site-publication-e300fa60cee10771954cb6ce2b30cd7546c68dff",
+        "reviewer": "site-review-RtNpotiPO1i6F3uC8--3iYZYLzeBgZKx1WxNlhbFe6I",
+        "source_sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146",
+        "target_digest": "890bc849fb1b58bb8f18a60c2a12109191b30035e11aa6c54b02c6391c78c702"
+      },
       "source": {
         "authors": [
           "John M. Campbell",
@@ -36,7 +60,7 @@
         "revision": "e300fa60cee10771954cb6ce2b30cd7546c68dff",
         "sha256": "0a1ae69efd68357678fa97f7c9bc78cc46bdf3f30eb3227d77e41f894993d146"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "890bc849fb1b58bb8f18a60c2a12109191b30035e11aa6c54b02c6391c78c702"
     }
   }
