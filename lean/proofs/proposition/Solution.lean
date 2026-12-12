@@ -10,8 +10,17 @@ private theorem reducedParikh_eq (length start : Nat) :
 
 private theorem complexity_eq (length : Nat) :
     ThueMorseSignedRecurrence.complexity length = R length := by
-  simp only [ThueMorseSignedRecurrence.complexity, R,
-    ThueMorseSignedRecurrence.parikhClasses, reducedAbelianClasses, reducedParikh_eq]
+  classical
+  unfold ThueMorseSignedRecurrence.complexity R
+  apply congrArg Finset.card
+  apply Finset.ext
+  intro counts
+  simp only [ThueMorseSignedRecurrence.parikhClasses, reducedAbelianClasses, Finset.mem_filter]
+  constructor
+  · rintro ⟨hcounts, start, hstart⟩
+    exact ⟨hcounts, start, (reducedParikh_eq length start).symm.trans hstart⟩
+  · rintro ⟨hcounts, start, hstart⟩
+    exact ⟨hcounts, start, (reducedParikh_eq length start).trans hstart⟩
 
 private def parityTuple (state : AlternationParity) : Nat × Nat × Nat × Nat :=
   (state.minBit, state.maxBit, state.nextMinBit, state.nextMaxBit)
